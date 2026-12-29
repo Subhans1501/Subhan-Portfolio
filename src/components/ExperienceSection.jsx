@@ -36,7 +36,7 @@ export default function ExperienceSection() {
                 <h3>{item.role}</h3>
                 <div className="timeline-org">
                   <strong>{item.org}</strong>
-                  <span>· {item.location}</span>
+                  {item.location && <span>· {item.location}</span>}
                 </div>
                 <ul className="timeline-bullets">
                   {item.bullets.map((b) => (

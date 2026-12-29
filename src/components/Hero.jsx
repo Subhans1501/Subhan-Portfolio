@@ -185,7 +185,7 @@ export default function Hero({ onOpenContact, liveStats }) {
                 <GraduationCap size={15} className="meta-icon-cyan" />
                 <div>
                   <strong>B.S. Artificial Intelligence (BSAI)</strong>
-                  <span>FAST-NUCES, Lahore · Expected Jun 2027</span>
+                  <span>FAST-NUCES · Expected Jun 2027</span>
                 </div>
               </div>
 

@@ -691,7 +691,7 @@ export const EXPERIENCE = [
   {
     role: 'Teaching Assistant — Data Structures & Algorithms (DSA)',
     org: 'FAST-NUCES',
-    location: 'Lahore, Pakistan',
+    location: null,
     period: 'Aug 2026 – Ongoing',
     type: 'Teaching',
     accent: 'violet',
@@ -715,7 +715,7 @@ export const EXPERIENCE = [
   {
     role: 'Undergraduate AI Research Lead (Final Year R&D)',
     org: 'FAST-NUCES · Advisor: Dr. Anwar Shah',
-    location: 'Lahore, Pakistan',
+    location: null,
     period: '2025 – Present',
     type: 'Research Lead',
     accent: 'amber',
@@ -740,7 +740,7 @@ export const EXPERIENCE = [
 export const EDUCATION = [
   {
     degree: 'Bachelor of Science in Artificial Intelligence (BSAI)',
-    school: 'FAST-NUCES, Lahore',
+    school: 'FAST-NUCES',
     period: 'Aug 2023 – Jun 2027 (Expected)',
     detail: '7th Semester · Undergraduate AI Research Lead & DSA Teaching Assistant (Aug 2026 – Ongoing)',
   },
