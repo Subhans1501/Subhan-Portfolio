@@ -14,7 +14,7 @@ import {
   FEATURED_PROJECTS,
   HF_MODELS,
   PROFILE,
-  RESEARCH_PAPERS,
+  RESEARCH_TRACKS,
 } from '../data/portfolioData';
 
 function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
@@ -46,16 +46,16 @@ function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
       {
         id: 'action-contact',
         group: 'Quick Actions',
-        title: 'Contact Subhan / Request Preprint',
+        title: 'Contact Subhan / Discuss Research',
         meta: PROFILE.email,
         icon: Mail,
         run: () => onOpenContact(),
       },
-      ...RESEARCH_PAPERS.map((p) => ({
-        id: `paper-${p.id}`,
-        group: 'First-Author Research',
-        title: `${p.code} — ${p.venue}`,
-        meta: p.title,
+      ...RESEARCH_TRACKS.map((t) => ({
+        id: `track-${t.id}`,
+        group: 'Ongoing Research',
+        title: `${t.code} — ${t.stage}`,
+        meta: t.title,
         icon: Cpu,
         run: () => {
           const el = document.getElementById('research');
@@ -114,7 +114,7 @@ function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to papers, projects, Hugging Face models, or CV..."
+            placeholder="Jump to research tracks, projects, Hugging Face models, or CV..."
           />
           <button
             type="button"

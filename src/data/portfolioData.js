@@ -21,14 +21,14 @@ export const PROFILE = {
   heroStats: [
     {
       value: '2',
-      label: 'First-Author Manuscripts',
-      sublabel: 'Ongoing TinyML NAS · TPAMI & ICML Targets',
+      label: 'Manuscripts in Prep',
+      sublabel: 'First-Author Ongoing TinyML NAS Research',
       accent: 'amber',
     },
     {
-      value: '5',
-      label: 'STM32 Silicon Deployments',
-      sublabel: 'Physical Cortex-M7 · 0 B Flash Spill',
+      value: '4',
+      label: 'Active NAS Tracks',
+      sublabel: 'CNNs, Transformers, SSMs & MLP-Mixers on STM32',
       accent: 'emerald',
     },
     {
@@ -46,157 +46,102 @@ export const PROFILE = {
   ],
 };
 
-export const RESEARCH_PAPERS = [
+export const RESEARCH_TRACKS = [
   {
-    id: 'pcca-neuroarch',
-    code: 'PCCA-NEUROARCH',
-    venue: 'IEEE TPAMI Target · Ongoing',
-    venueFull: 'Manuscript finalized for IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026',
+    id: 'bare-metal-cnn-nas',
+    code: 'TRACK 01 · CNNs',
+    stage: 'First-Author Manuscript in Preparation',
     status: 'Ongoing Research · Private Repo',
-    role: 'First Author',
-    year: '2026',
-    title:
-      'PCCA-Neuroarch: Closed-Loop Hierarchical Differentiable Architecture Search for Bare-Metal Microcontrollers',
-    authors: [
-      { name: 'M. S. Shahid', highlight: true },
-      { name: 'A. R. Tahir', highlight: false },
-      { name: 'M. D. Ahmad', highlight: false },
-      { name: 'A. Shah', highlight: false },
-    ],
-    privateRepoUrl: 'https://github.com/Subhans1501/PCCA-Neuroarch',
     accent: 'cyan',
+    title: 'Closed-Loop Hardware-Aware Differentiable NAS for Bare-Metal Microcontrollers',
     summary:
-      'A closed-loop tri-level differentiable CNN architecture search framework integrating Cross-Channel Attention masking, a 1-D log-space GAE-PPO hardware controller, physical STM32 silicon LUT profiling, and feasibility-preserving discretization (FP-Top2) backed by formal smoothness and finite-horizon SGD drift bounds.',
-    keyMetrics: [
-      { label: 'ImageNet-1K Top-1', value: '67.96%', detail: 'FP32 · 67.53% real-calibrated INT8' },
-      { label: 'VWW 96² Speedup', value: '3.48×', detail: '134.1 ms vs MicroNet-VWW-3 on STM32' },
-      { label: 'INT8 ImageNet Speedup', value: '5.26×', detail: '1,224.5 ms bare-metal execution' },
-      { label: 'Closed-Loop LUT Error', value: '0.36%', detail: '0.08%–6.23% RAM err · 0 B Flash spill' },
+      'Investigating hardware-in-the-loop differentiable architecture search for convolutional networks under tight microcontroller SRAM and internal Flash constraints, coupling search directly with physical ARM Cortex-M7 profiling and INT8 quantization.',
+    highlights: [
+      { label: 'Model Family', value: 'Embedded CNNs', detail: 'Multi-scale vision up to ImageNet-scale' },
+      { label: 'Optimization Loop', value: 'Closed-Loop NAS', detail: 'Differentiable search + RL hardware control' },
+      { label: 'Target Silicon', value: 'STM32 Cortex-M7', detail: 'Verified on H747I-DISCO & F769I-DISCO' },
+      { label: 'Deployment Target', value: 'Bare-Metal INT8', detail: 'Strict on-chip SRAM & zero external spill' },
     ],
-    contributions: [
-      'Formulated a tri-level differentiable CNN search loop coupling Cross-Channel Attention masking with a 1-D log-space GAE-PPO hardware controller and physical silicon latency LUT feedback.',
-      'Designed feasibility-preserving discretization (FP-Top2) with formal smoothness guarantees and finite-horizon SGD drift bounds for strict MCU SRAM/Flash budgets.',
-      'Validated across 12 experimental suites (48 GPU runs, 6 benchmarks scaling up to ImageNet-1K) and 5 physical STM32H747I-DISCO and STM32F769I-DISCO silicon deployments with zero external Flash spill.',
+    focusAreas: [
+      'Formulating hardware-aware differentiable search guided by physical microcontroller latency and memory feedback rather than proxy FLOPs alone.',
+      'Designing feasibility-aware architecture discretization and real-calibrated INT8 quantization-aware training (QAT) workflows tailored for embedded vision.',
+      'Validating end-to-end deployment pipelines across physical ARM Cortex-M7 boards with CMSIS-NN / ST Edge AI firmware compilation and per-operator profiling.',
     ],
-    benchmarkChart: {
-      title: 'Verified Physical STM32 Silicon Benchmarks',
-      subtitle: '12 Suites · 48 GPU Runs · 5 Cortex-M7 Deployments',
-      bars: [
-        { label: 'ImageNet-1K FP32 Top-1', value: 67.96, max: 100, display: '67.96%', tone: 'cyan' },
-        { label: 'ImageNet-1K Calibrated INT8', value: 67.53, max: 100, display: '67.53% (−0.43 pp)', tone: 'emerald' },
-        { label: 'Closed-Loop LUT Fidelity', value: 99.64, max: 100, display: '99.64% (0.36% err)', tone: 'amber' },
-        { label: 'SRAM Estimation Accuracy', value: 96.8, max: 100, display: '0.08%–6.23% err', tone: 'cyan' },
-      ],
-      speedups: [
-        { label: 'VWW 96² vs MicroNet-VWW-3', multiplier: '3.48× faster', latency: '134.1 ms' },
-        { label: 'ImageNet-1K INT8 vs FP32', multiplier: '5.26× speedup', latency: '1,224.5 ms' },
-        { label: 'External QSPI Flash Spill', multiplier: '0 Bytes', latency: '5 / 5 MCU Boards' },
-      ],
-    },
-    tags: ['Differentiable NAS', 'GAE-PPO', 'STM32H747I / F769I', 'INT8 QAT', 'CMSIS-NN', 'ImageNet-1K'],
+    tags: [
+      'Differentiable NAS',
+      'RL Hardware Control',
+      'INT8 QAT',
+      'STM32H747I / F769I',
+      'CMSIS-NN',
+      'Bare-Metal Vision',
+    ],
   },
   {
-    id: 'ptca-neuroarch',
-    code: 'PTCA-NEUROARCH',
-    venue: 'ICML 2026 Target · Ongoing',
-    venueFull: 'Manuscript finalized for ICML 2026',
+    id: 'bare-metal-transformer-nas',
+    code: 'TRACK 02 · TRANSFORMERS',
+    stage: 'First-Author Manuscript in Preparation',
     status: 'Ongoing Research · Private Repo',
-    role: 'First Author',
-    year: '2026',
-    title:
-      'PTCA-Neuroarch: Closed-Loop Differentiable Architecture Search and Compiler-Aware Quantization for Bare-Metal TinyML Transformers',
-    authors: [
-      { name: 'M. S. Shahid', highlight: true },
-      { name: 'A. R. Tahir', highlight: false },
-      { name: 'M. D. Ahmad', highlight: false },
-      { name: 'A. Shah', highlight: false },
-    ],
-    privateRepoUrl: null,
     accent: 'amber',
+    title: 'Hardware-Aware Search & Compiler-Aware Quantization for TinyML Transformers',
     summary:
-      'A collapse-free separated Token/Channel micro-Transformer search space with zero-residual skips, causal GAE-PPO hardware control, and two-stage exact bottleneck-SRAM discretization (FP-Slot, globally optimal Stage 1) validated on Vision and native 1-D Text workloads directly on STM32H747I-DISCO.',
-    keyMetrics: [
-      { label: 'CIFAR-10 (34 Runs)', value: '89.01%', detail: '±0.26% · 3.5× lower SD than MPD' },
-      { label: 'VWW 96² TinyML', value: '87.21%', detail: '87.10% ONNX in 109.4 KB Flash (+2.28 pp)' },
-      { label: 'STM32 Vision Latency', value: '112.66 ms', detail: 'Bit-exact cos = 1.000 · 0 B spill' },
-      { label: 'STM32 1-D Text (AG News)', value: '64.82 ms', detail: '88.34% Acc · 15.43 sent/s bare-metal' },
+      'Exploring compact, memory-safe Vision and 1-D Text micro-Transformer search spaces alongside compiler-aware mixed-precision quantization and low-level Cortex-M7 kernel profiling for bare-metal microcontroller execution.',
+    highlights: [
+      { label: 'Model Family', value: 'Micro-Transformers', detail: 'Vision & native 1-D Text workloads' },
+      { label: 'Quantization', value: 'Compiler-Aware', detail: 'STE INT8 QAT & Static / Mixed ONNX QDQ' },
+      { label: 'Target Silicon', value: 'STM32H747I-DISCO', detail: 'End-to-end on-device firmware verification' },
+      { label: 'Systems Analysis', value: 'Per-Op Profiling', detail: 'MCU compiler & memory-wall bottleneck study' },
     ],
-    contributions: [
-      'Designed a collapse-free separated Token/Channel micro-Transformer search space with zero-residual skips, causal GAE-PPO control, and FP-Slot two-stage exact bottleneck-SRAM discretization.',
-      'Achieved 89.01±0.26% on CIFAR-10 (3.5× lower variance than MPD), 63.31% on CIFAR-100, 87.21% QAT / 87.10% ONNX on VWW 96² in just 109.4 KB Flash, and 88.34% on native 1-D AG News text.',
-      'Uncovered and quantified 5 Cortex-M7 Transformer compiler bottlenecks via per-operator hardware profiling on STM32H747I-DISCO with bit-exact cosine similarity (cos = 1.000).',
+    focusAreas: [
+      'Constructing collapse-resistant micro-Transformer search spaces that respect strict peak-activation SRAM ceilings on bare-metal microcontrollers.',
+      'Investigating static and mixed-precision ONNX QDQ quantization strategies to preserve attention accuracy under embedded integer execution.',
+      'Conducting systematic per-operator profiling on physical STM32 Cortex-M7 silicon to diagnose normalization, activation, and external-memory compiler bottlenecks.',
     ],
-    compilerBottlenecks: [
-      {
-        name: 'Unfused LayerNorm',
-        metric: '49.3%',
-        detail: 'Of total Cortex-M7 inference runtime consumed by unfused normalization ops',
-        severity: 95,
-      },
-      {
-        name: 'GELU vs ReLU Activation Gap',
-        metric: '30.8×',
-        detail: 'Measured latency penalty of transcendental GELU over integer ReLU on MCU',
-        severity: 88,
-      },
-      {
-        name: 'QSPI External Flash Cliff',
-        metric: '2.83×',
-        detail: 'Execution slowdown triggered once weights spill beyond on-chip internal Flash',
-        severity: 76,
-      },
-      {
-        name: 'Mixed-QDQ Linear Attention Recovery',
-        metric: '+20.45 pp',
-        detail: 'Accuracy recovered via compiler-aware mixed-precision QDQ quantization',
-        severity: 84,
-      },
-      {
-        name: 'Conv2d (1×1) Compiler Lowering',
-        metric: 'Kernel Bottleneck',
-        detail: 'Im2col/CMSIS-NN lowering overhead exposed in separated channel projections',
-        severity: 64,
-      },
+    tags: [
+      'TinyML Transformers',
+      'Compiler-Aware Quantization',
+      'Static / Mixed QDQ',
+      'ST Edge AI Core',
+      'Cortex-M7 Profiling',
+      'Vision & 1-D Text',
     ],
-    tags: ['TinyML Transformers', 'FP-Slot Discretization', 'Mixed-QDQ INT8', 'ST Edge AI Core', 'Cortex-M7 Profiling', '1-D Text MCU'],
   },
 ];
 
 export const RESEARCH_PROGRAM_BRANCHES = [
   {
-    code: 'PCCA-Neuroarch',
-    family: 'Hierarchical CNNs',
-    status: 'Manuscript Finalized · Ongoing',
+    code: 'BRANCH 01',
+    family: 'Embedded CNN Architectures',
+    status: 'Manuscript in Preparation',
     visibility: 'Private Repo',
     accent: 'cyan',
-    summary: 'Tri-level differentiable CNN NAS with Cross-Channel Attention, GAE-PPO silicon control, and ImageNet-1K INT8 STM32 deployment.',
+    summary: 'Closed-loop hardware-aware differentiable CNN search and INT8 bare-metal deployment for vision workloads.',
     hardware: 'STM32H747I & STM32F769I',
   },
   {
-    code: 'PTCA-Neuroarch',
-    family: 'Vision & 1-D Text Transformers',
-    status: 'Manuscript Finalized · Ongoing',
+    code: 'BRANCH 02',
+    family: 'Vision & 1-D Text Micro-Transformers',
+    status: 'Manuscript in Preparation',
     visibility: 'Private Repo',
     accent: 'amber',
-    summary: 'Collapse-free Token/Channel micro-Transformers with FP-Slot SRAM discretization and compiler-aware Mixed-QDQ quantization.',
-    hardware: 'STM32H747I (112.66 ms Vision / 64.82 ms Text)',
+    summary: 'Memory-bounded micro-Transformer search, compiler-aware quantization, and per-operator MCU profiling.',
+    hardware: 'STM32H747I-DISCO (Cortex-M7)',
   },
   {
-    code: 'PTGA-Neuroarch',
+    code: 'BRANCH 03',
     family: 'Recurrent & State-Space Models',
-    status: 'Ongoing Research Branch',
+    status: 'Active Exploration',
     visibility: 'Private Repo',
     accent: 'emerald',
-    summary: 'Hardware-aware architecture search for bare-metal recurrent & state-space sequence models targeting sub-millisecond MCU streaming.',
+    summary: 'Hardware-aware architecture search for compact recurrent and state-space sequence models on microcontrollers.',
     hardware: 'ARM Cortex-M7 Target',
   },
   {
-    code: 'PFCA-Neuroarch',
+    code: 'BRANCH 04',
     family: 'Hardware-Aware MLP-Mixers',
-    status: 'Ongoing Research Branch',
+    status: 'Active Exploration',
     visibility: 'Private Repo',
     accent: 'violet',
-    summary: 'Pure matrix-multiplication Token/Channel MLP-Mixer search tailored for SIMD CMSIS-NN DSP acceleration without attention overhead.',
+    summary: 'Token/channel MLP-Mixer designs tailored for bare-metal SIMD DSP execution without attention overhead.',
     hardware: 'ARM Cortex-M7 Target',
   },
 ];
@@ -205,17 +150,17 @@ export const HARDWARE_TARGETS = [
   {
     board: 'STM32H747I-DISCO',
     spec: 'ARM Cortex-M7 · Dual-Core MCU',
-    proof: 'Vision 112.66 ms (cos=1.000) · Text 64.82 ms · 0 B Spill',
+    proof: 'End-to-end bare-metal vision & 1-D text firmware compilation and profiling',
   },
   {
     board: 'STM32F769I-DISCO',
     spec: 'ARM Cortex-M7 · Bare-Metal INT8',
-    proof: '5 Physical Deployments · 0.08%–6.23% Peak SRAM Error',
+    proof: 'Multi-board hardware validation under strict on-chip SRAM & Flash budgets',
   },
   {
-    board: 'Slurm Multi-GPU HPC',
+    board: 'Multi-GPU Slurm HPC',
     spec: 'PyTorch DDP · AMP FP16 · STE QAT',
-    proof: '82+ GPU Runs across 6 Benchmarks up to ImageNet-1K',
+    proof: 'Distributed search, quantization-aware training & automated ONNX export',
   },
 ];
 
@@ -763,7 +708,7 @@ export const EXPERIENCE = [
     type: 'Research Lead',
     accent: 'amber',
     bullets: [
-      'Leading a 4-branch bare-metal TinyML NAS research program spanning CNNs (PCCA-Neuroarch), Vision & 1-D Text Transformers (PTCA-Neuroarch), Recurrent/State-Space models (PTGA-Neuroarch), and MLP-Mixers (PFCA-Neuroarch).',
+      'Leading an ongoing 4-branch bare-metal TinyML NAS research program spanning embedded CNNs, Vision & 1-D Text micro-Transformers, Recurrent/State-Space models, and hardware-aware MLP-Mixers (2 first-author manuscripts currently in preparation).',
       'Orchestrated multi-GPU Slurm HPC and cloud training pipelines (PyTorch DDP, AMP FP16, STE INT8 QAT, static/mixed ONNX QDQ) and end-to-end physical STM32 Cortex-M7 firmware compilation, flashing, and per-operator profiling.',
     ],
   },
@@ -826,7 +771,7 @@ export const STACK_LAYERS = [
       'Arduino Embedded',
       'Linux & GNU Make',
     ],
-    proof: '5 Physical STM32 Deployments · C OS Kernel · x86 ASM Game',
+    proof: 'STM32H747I & F769I Firmware Profiling · C OS Kernel · x86 ASM Game',
   },
   {
     layer: '02',
@@ -836,14 +781,14 @@ export const STACK_LAYERS = [
     skills: [
       'PyTorch (DDP / AMP FP16)',
       'Differentiable NAS',
-      'GAE-PPO & RLHF (SFT/RM/PPO/DPO)',
+      'RL Control & RLHF (SFT/RM/PPO/DPO)',
       'STE INT8 QAT / PTQ',
       'QLoRA (NF4) & GGUF',
       'MAE / VAE / DDPM / DCGAN',
       'TensorFlow',
       'Scikit-Learn',
     ],
-    proof: 'IEEE TPAMI & ICML 2026 Manuscripts · Zero-Lib RLHF · Multimodal Suite',
+    proof: 'Ongoing TinyML NAS Research · Zero-Lib RLHF · Multimodal Generative Suite',
   },
   {
     layer: '03',

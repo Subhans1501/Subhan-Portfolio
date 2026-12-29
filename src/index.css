@@ -869,6 +869,47 @@ code {
 /* ===========================
    RESEARCH & PUBLICATIONS
    =========================== */
+.prepub-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  margin-bottom: 26px;
+}
+
+.prepub-notice p {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.prepub-notice strong {
+  color: #fde68a;
+}
+
+.track-focus-block {
+  margin-bottom: 22px;
+}
+
+.track-focus-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.paper-kpi-value.compact-val {
+  font-size: 1.12rem;
+}
+
 .research-papers-stack {
   display: flex;
   flex-direction: column;

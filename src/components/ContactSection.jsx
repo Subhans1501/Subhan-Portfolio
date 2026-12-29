@@ -45,8 +45,8 @@ export default function ContactSection({ onOpenContact }) {
             <p>
               Actively open to <strong>AI / Machine Learning Engineering</strong> roles,{' '}
               <strong>TinyML / Systems ML research collaborations</strong>, graduate lab
-              opportunities, and high-impact technical consulting. Ongoing research preprints and
-              private repositories are available upon request.
+              opportunities, and high-impact technical consulting. High-level research summaries
+              are available privately during interviews or academic discussions.
             </p>
 
             <div className="cta-intent-pills">
@@ -71,12 +71,12 @@ export default function ContactSection({ onOpenContact }) {
                 onClick={() =>
                   onOpenContact({
                     preset: 'research',
-                    subject: 'Research Collaboration / Preprint Inquiry',
-                    note: 'Hi Subhan, reaching out regarding your TinyML NAS manuscripts (PCCA-Neuroarch / PTCA-Neuroarch).',
+                    subject: 'Research Collaboration Inquiry (TinyML NAS)',
+                    note: 'Hi Subhan, reaching out regarding your ongoing bare-metal TinyML NAS research.',
                   })
                 }
               >
-                <span>Request Preprint / Collaborate</span>
+                <span>Discuss Research / Collaborate</span>
               </button>
 
               <button

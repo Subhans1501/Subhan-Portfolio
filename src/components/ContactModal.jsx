@@ -21,9 +21,9 @@ const PRESETS = [
   },
   {
     id: 'research',
-    label: 'Preprint / Research',
-    subject: 'Preprint & Research Collaboration Inquiry (Neuroarch)',
-    note: 'Hi Subhan, I would love to request the preprint/code access or discuss your bare-metal TinyML NAS research.',
+    label: 'Research Discussion',
+    subject: 'Research Collaboration Inquiry (TinyML & Hardware-Aware NAS)',
+    note: 'Hi Subhan, I saw your ongoing bare-metal TinyML NAS research and would love to discuss your work or collaboration opportunities.',
   },
   {
     id: 'project',

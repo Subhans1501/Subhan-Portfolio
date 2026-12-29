@@ -5,7 +5,7 @@ Personal research and engineering portfolio for **Muhammad Subhan Shahid** (B.S.
 Live site: [subhan-portfolio-8zms.vercel.app](https://subhan-portfolio-8zms.vercel.app)
 
 ## Highlights
-- **Ongoing First-Author Research Showcase**: Dedicated interactive silicon benchmark profiles, closed-loop hardware-in-the-loop NAS architecture diagram, and Cortex-M7 compiler bottleneck telemetry for **PCCA-Neuroarch** (IEEE TPAMI target) and **PTCA-Neuroarch** (ICML 2026 target), plus the 4-branch ongoing FAST-NUCES TinyML NAS program (`PCCA`, `PTCA`, `PTGA`, `PFCA`) with private-repo transparency and one-click preprint/code request flows.
+- **Ongoing Research Showcase (Pre-Publication Safe)**: High-level overview of the 4-branch FAST-NUCES bare-metal TinyML NAS program (embedded CNNs, micro-Transformers, recurrent/state-space models, and MLP-Mixers) and hardware-in-the-loop STM32 Cortex-M7 workflow—intentionally omitting unpublished formulations, exact benchmarks, and private repo details prior to publication.
 - **Filterable Flagship Case Studies & Complete 62+ Repo Archive**: 14 deep-dive engineering projects with architecture modals alongside a searchable index covering all public GitHub repositories.
 - **Live Hugging Face Hub Showcase**: Highlights 3 flagship model releases (`My-Agent-Brain`, `multimodal-generative-suite`, `hybrid-radiograph-feature-fusion`) plus all 14 published checkpoints hydrated with live download counts.
 - **Vertical Silicon-to-Cloud Stack & Experience**: Industry internship at ML Bench (Pvt) Ltd, FAST-NUCES Research Lead role, mentorship, education, and a 4-layer capability matrix.

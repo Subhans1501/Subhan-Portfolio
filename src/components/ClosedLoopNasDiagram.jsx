@@ -6,10 +6,10 @@ export default function ClosedLoopNasDiagram() {
     <div className="nas-diagram-card">
       <div className="nas-diagram-header">
         <div>
-          <span className="nas-diagram-kicker">SYSTEM ARCHITECTURE · CLOSED-LOOP HARDWARE-IN-THE-LOOP NAS</span>
-          <h4>End-to-End Differentiable Search &amp; Physical Silicon Feedback Loop</h4>
+          <span className="nas-diagram-kicker">SYSTEM WORKFLOW · HARDWARE-IN-THE-LOOP TINYML PIPELINE</span>
+          <h4>High-Level Closed-Loop Architecture Search &amp; On-Device Profiling Flow</h4>
         </div>
-        <span className="nas-diagram-metric">0.36% LUT Error · 0 B External Flash Spill</span>
+        <span className="nas-diagram-metric">Multi-GPU HPC → Physical ARM Cortex-M7</span>
       </div>
 
       <div className="nas-svg-scroll">
@@ -17,7 +17,7 @@ export default function ClosedLoopNasDiagram() {
           viewBox="0 0 920 265"
           className="nas-svg"
           role="img"
-          aria-label="Closed-loop bare-metal TinyML NAS architecture from differentiable supernet through discretization and compiler lowering to physical STM32 Cortex-M7 feedback via GAE-PPO controller"
+          aria-label="High-level closed-loop TinyML architecture search workflow from differentiable supernet through constraint discretization and compiler quantization to physical STM32 Cortex-M7 profiling and feedback"
         >
           <defs>
             <linearGradient id="flowCyan" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -64,7 +64,7 @@ export default function ClosedLoopNasDiagram() {
             cy="68"
           />
 
-          {/* Closed Feedback Path: MCU -> LUT -> GAE-PPO -> Supernet */}
+          {/* Closed Feedback Path */}
           <path
             d="M 805 112 L 805 198 L 620 198"
             fill="none"
@@ -92,61 +92,61 @@ export default function ClosedLoopNasDiagram() {
             markerEnd="url(#arrowCyan)"
           />
 
-          {/* Stage 1: Differentiable Supernet */}
+          {/* Stage 1 */}
           <g transform="translate(20, 24)">
             <rect width="185" height="88" rx="12" fill="#0d1524" stroke="rgba(56,189,248,0.45)" strokeWidth="1.4" />
             <text x="14" y="24" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">01 · SUPERNET SEARCH</text>
             <text x="14" y="46" fill="#f8fafc" fontSize="13" fontFamily="Space Grotesk, sans-serif" fontWeight="700">Differentiable NAS</text>
-            <text x="14" y="64" fill="#94a3b8" fontSize="10.5" fontFamily="Inter, sans-serif">CCA Masking · Token/Channel</text>
+            <text x="14" y="64" fill="#94a3b8" fontSize="10.5" fontFamily="Inter, sans-serif">CNNs · Transformers · SSMs</text>
             <text x="14" y="78" fill="#64748b" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Slurm DDP · AMP FP16</text>
           </g>
 
-          {/* Stage 2: Feasibility-Preserving Discretization */}
+          {/* Stage 2 */}
           <g transform="translate(250, 24)">
             <rect width="185" height="88" rx="12" fill="#0d1524" stroke="rgba(56,189,248,0.38)" strokeWidth="1.4" />
             <text x="14" y="24" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">02 · DISCRETIZATION</text>
-            <text x="14" y="46" fill="#f8fafc" fontSize="13" fontFamily="Space Grotesk, sans-serif" fontWeight="700">FP-Top2 &amp; FP-Slot</text>
-            <text x="14" y="64" fill="#94a3b8" fontSize="10.5" fontFamily="Inter, sans-serif">Exact Bottleneck-SRAM</text>
-            <text x="14" y="78" fill="#64748b" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Smoothness &amp; SGD Bounds</text>
+            <text x="14" y="46" fill="#f8fafc" fontSize="13" fontFamily="Space Grotesk, sans-serif" fontWeight="700">Feasible Architecture</text>
+            <text x="14" y="64" fill="#94a3b8" fontSize="10.5" fontFamily="Inter, sans-serif">SRAM &amp; Flash Budgeted</text>
+            <text x="14" y="78" fill="#64748b" fontSize="9.5" fontFamily="JetBrains Mono, monospace">On-Chip Constraint Aware</text>
           </g>
 
-          {/* Stage 3: Compiler-Aware Quantization */}
+          {/* Stage 3 */}
           <g transform="translate(480, 24)">
             <rect width="185" height="88" rx="12" fill="#0d1524" stroke="rgba(245,158,11,0.42)" strokeWidth="1.4" />
             <text x="14" y="24" fill="#f59e0b" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">03 · QUANT &amp; COMPILE</text>
-            <text x="14" y="46" fill="#f8fafc" fontSize="13" fontFamily="Space Grotesk, sans-serif" fontWeight="700">QAT &amp; Mixed-QDQ</text>
-            <text x="14" y="64" fill="#94a3b8" fontSize="10.5" fontFamily="Inter, sans-serif">ST Edge AI Core · ONNX</text>
+            <text x="14" y="46" fill="#f8fafc" fontSize="13" fontFamily="Space Grotesk, sans-serif" fontWeight="700">INT8 QAT &amp; ONNX QDQ</text>
+            <text x="14" y="64" fill="#94a3b8" fontSize="10.5" fontFamily="Inter, sans-serif">ST Edge AI Core Lowering</text>
             <text x="14" y="78" fill="#64748b" fontSize="9.5" fontFamily="JetBrains Mono, monospace">CMSIS-NN C Firmware</text>
           </g>
 
-          {/* Stage 4: Physical STM32 Silicon */}
+          {/* Stage 4 */}
           <g transform="translate(710, 24)">
             <rect width="190" height="88" rx="12" fill="#0b1a1d" stroke="rgba(16,185,129,0.55)" strokeWidth="1.6" />
             <text x="14" y="24" fill="#10b981" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">04 · PHYSICAL SILICON</text>
             <text x="14" y="46" fill="#f8fafc" fontSize="13" fontFamily="Space Grotesk, sans-serif" fontWeight="700">STM32 Cortex-M7</text>
-            <text x="14" y="64" fill="#a7f3d0" fontSize="10.5" fontFamily="Inter, sans-serif">H747I &amp; F769I Verified</text>
-            <text x="14" y="78" fill="#6ee7b7" fontSize="9.5" fontFamily="JetBrains Mono, monospace">cos=1.000 · 0 B Flash Spill</text>
+            <text x="14" y="64" fill="#a7f3d0" fontSize="10.5" fontFamily="Inter, sans-serif">H747I &amp; F769I Hardware</text>
+            <text x="14" y="78" fill="#6ee7b7" fontSize="9.5" fontFamily="JetBrains Mono, monospace">Bare-Metal Verification</text>
           </g>
 
-          {/* Feedback Node A: Physical LUT Profiler */}
+          {/* Feedback Node A */}
           <g transform="translate(405, 160)">
             <rect width="212" height="76" rx="12" fill="#14110b" stroke="rgba(245,158,11,0.45)" strokeWidth="1.4" />
-            <text x="14" y="23" fill="#f59e0b" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">SILICON TELEMETRY LUT</text>
-            <text x="14" y="44" fill="#f8fafc" fontSize="12.5" fontFamily="Space Grotesk, sans-serif" fontWeight="700">Per-Operator Profiling</text>
-            <text x="14" y="62" fill="#cbd5e1" fontSize="10" fontFamily="JetBrains Mono, monospace">0.36% LUT Err · Peak SRAM</text>
+            <text x="14" y="23" fill="#f59e0b" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">ON-DEVICE PROFILING</text>
+            <text x="14" y="44" fill="#f8fafc" fontSize="12.5" fontFamily="Space Grotesk, sans-serif" fontWeight="700">Per-Operator Telemetry</text>
+            <text x="14" y="62" fill="#cbd5e1" fontSize="10" fontFamily="JetBrains Mono, monospace">Latency · Peak SRAM · Flash</text>
           </g>
 
-          {/* Feedback Node B: GAE-PPO Hardware Controller */}
+          {/* Feedback Node B */}
           <g transform="translate(122, 160)">
             <rect width="226" height="76" rx="12" fill="#0d1524" stroke="rgba(56,189,248,0.48)" strokeWidth="1.4" />
-            <text x="14" y="23" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">CLOSED-LOOP RL CONTROL</text>
-            <text x="14" y="44" fill="#f8fafc" fontSize="12.5" fontFamily="Space Grotesk, sans-serif" fontWeight="700">1-D Log-Space GAE-PPO</text>
-            <text x="14" y="62" fill="#94a3b8" fontSize="10" fontFamily="Inter, sans-serif">Adaptive Penalty λ → Supernet</text>
+            <text x="14" y="23" fill="#38bdf8" fontSize="10" fontFamily="JetBrains Mono, monospace" fontWeight="600">HARDWARE-IN-THE-LOOP</text>
+            <text x="14" y="44" fill="#f8fafc" fontSize="12.5" fontFamily="Space Grotesk, sans-serif" fontWeight="700">Adaptive RL Controller</text>
+            <text x="14" y="62" fill="#94a3b8" fontSize="10" fontFamily="Inter, sans-serif">Steers Search Toward Feasibility</text>
           </g>
 
           {/* Feedback Label */}
           <text x="712" y="189" fill="#fbbf24" fontSize="9.5" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
-            Hardware Feedback
+            Silicon Feedback
           </text>
         </svg>
       </div>
