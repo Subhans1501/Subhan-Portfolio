@@ -692,12 +692,12 @@ export const EXPERIENCE = [
     role: 'Teaching Assistant — Data Structures & Algorithms (DSA)',
     org: 'FAST-NUCES',
     location: 'Lahore, Pakistan',
-    period: 'Fall 2026 (7th Semester)',
+    period: 'Aug 2026 – Ongoing',
     type: 'Teaching',
     accent: 'violet',
     bullets: [
-      'Selected as Undergraduate Teaching Assistant for the core Data Structures & Algorithms (DSA) course during 7th semester.',
-      'Assisted students in labs, office hours, and assignment evaluation across trees, graphs, hashing, recursion, dynamic programming, and algorithmic complexity analysis.',
+      'Selected as Undergraduate Teaching Assistant for the core Data Structures & Algorithms (DSA) course starting Fall 2026 (7th semester).',
+      'Assisting students in labs, office hours, and assignment evaluation across trees, graphs, hashing, recursion, dynamic programming, and algorithmic complexity analysis.',
     ],
   },
   {
@@ -742,7 +742,7 @@ export const EDUCATION = [
     degree: 'Bachelor of Science in Artificial Intelligence (BSAI)',
     school: 'FAST-NUCES, Lahore',
     period: 'Aug 2023 – Jun 2027 (Expected)',
-    detail: '7th Semester · Undergraduate AI Research Lead & DSA Teaching Assistant (Fall 2026)',
+    detail: '7th Semester · Undergraduate AI Research Lead & DSA Teaching Assistant (Aug 2026 – Ongoing)',
   },
   {
     degree: 'Intermediate in Computer Science (ICS)',

@@ -193,7 +193,7 @@ export default function Hero({ onOpenContact, liveStats }) {
                 <Sparkles size={15} className="meta-icon-amber" />
                 <div>
                   <strong>AI/ML Intern · Research Lead · DSA TA</strong>
-                  <span>ML Bench · FAST-NUCES TinyML Lab &amp; Fall 2026 TA</span>
+                  <span>ML Bench · FAST-NUCES TinyML Lab &amp; DSA TA</span>
                 </div>
               </div>
 
