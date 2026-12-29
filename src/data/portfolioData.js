@@ -741,7 +741,7 @@ export const EDUCATION = [
   {
     degree: 'Bachelor of Science in Artificial Intelligence (BSAI)',
     school: 'FAST-NUCES, Lahore',
-    period: 'Aug 2023 – Present',
+    period: 'Aug 2023 – Jun 2027 (Expected)',
     detail: '7th Semester · Undergraduate AI Research Lead & DSA Teaching Assistant (Fall 2026)',
   },
   {
