@@ -689,6 +689,18 @@ export const HF_MODELS = [
 
 export const EXPERIENCE = [
   {
+    role: 'Teaching Assistant — Data Structures & Algorithms (DSA)',
+    org: 'FAST-NUCES',
+    location: 'Lahore, Pakistan',
+    period: 'Fall 2026 (7th Semester)',
+    type: 'Teaching',
+    accent: 'violet',
+    bullets: [
+      'Selected as Undergraduate Teaching Assistant for the core Data Structures & Algorithms (DSA) course during 7th semester.',
+      'Assisted students in labs, office hours, and assignment evaluation across trees, graphs, hashing, recursion, dynamic programming, and algorithmic complexity analysis.',
+    ],
+  },
+  {
     role: 'AI / ML Intern (Hybrid)',
     org: 'ML Bench (Pvt) Ltd',
     location: 'Lahore, Pakistan',
@@ -730,7 +742,7 @@ export const EDUCATION = [
     degree: 'Bachelor of Science in Artificial Intelligence (BSAI)',
     school: 'FAST-NUCES, Lahore',
     period: 'Aug 2023 – Present',
-    detail: 'Undergraduate AI Research Lead · TinyML NAS, LLMs, RLHF, Computer Vision & MLOps',
+    detail: '7th Semester · Undergraduate AI Research Lead & DSA Teaching Assistant (Fall 2026)',
   },
   {
     degree: 'Intermediate in Computer Science (ICS)',

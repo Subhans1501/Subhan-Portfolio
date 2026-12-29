@@ -2219,6 +2219,7 @@ code {
 .timeline-cyan { border-left-color: var(--cyan); }
 .timeline-amber { border-left-color: var(--amber); }
 .timeline-emerald { border-left-color: var(--emerald); }
+.timeline-violet { border-left-color: var(--violet); }
 
 .timeline-top {
   display: flex;
@@ -2250,6 +2251,11 @@ code {
 .badge-emerald {
   background: var(--emerald-soft);
   color: #6ee7b7;
+}
+
+.badge-violet {
+  background: var(--violet-soft);
+  color: #ddd6fe;
 }
 
 .timeline-period {
