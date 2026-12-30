@@ -716,7 +716,7 @@ export const EXPERIENCE = [
     role: 'Undergraduate AI Research Lead (Final Year R&D)',
     org: 'FAST-NUCES · Advisor: Dr. Anwar Shah',
     location: null,
-    period: '2025 – Present',
+    period: 'Aug 2026 – Ongoing',
     type: 'Research Lead',
     accent: 'amber',
     bullets: [

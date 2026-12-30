@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Box, ChevronDown, ChevronUp, DownloadCloud } from 'lucide-react';
 import { HF_MODELS, PROFILE } from '../data/portfolioData';
+import SpotlightCard from './SpotlightCard';
 
 export default function ModelsSection({ liveStats }) {
   const [showAllModels, setShowAllModels] = useState(false);
@@ -25,7 +26,7 @@ export default function ModelsSection({ liveStats }) {
               <Box size={14} />
               <span>OPEN-SOURCE WEIGHTS · HUGGING FACE HUB</span>
             </span>
-            <h2 className="section-heading">Published Pretrained Models & Indices</h2>
+            <h2 className="section-heading">Published Pretrained Models &amp; Indices</h2>
             <p className="section-desc">
               Publicly reproducible quantized LLMs, aligned SmolLM2 checkpoints, multimodal
               generative weights, and clinical chest X-ray fusion backbones hosted at{' '}
@@ -49,38 +50,43 @@ export default function ModelsSection({ liveStats }) {
           {flagshipModels.map((model, idx) => {
             const dl = getDownloads(model);
             return (
-              <motion.a
+              <motion.div
                 key={model.id}
-                href={model.url}
-                target="_blank"
-                rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="hf-card"
               >
-                <div className="hf-card-top">
-                  <span className="hf-category-pill">{model.category}</span>
-                  {dl > 0 ? (
-                    <span className="hf-dl-badge">
-                      <DownloadCloud size={13} />
-                      <span>{dl} downloads</span>
-                    </span>
-                  ) : (
-                    <span className="hf-open-badge">Open Weights</span>
-                  )}
-                </div>
+                <SpotlightCard
+                  as="a"
+                  href={model.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  spotlightColor="rgba(245, 158, 11, 0.16)"
+                  className="hf-card"
+                >
+                  <div className="hf-card-top">
+                    <span className="hf-category-pill">{model.category}</span>
+                    {dl > 0 ? (
+                      <span className="hf-dl-badge">
+                        <DownloadCloud size={13} />
+                        <span>{dl} downloads</span>
+                      </span>
+                    ) : (
+                      <span className="hf-open-badge">Open Weights</span>
+                    )}
+                  </div>
 
-                <h3 className="hf-model-id">{model.id}</h3>
-                <div className="hf-model-tag">{model.tag}</div>
-                <p className="hf-model-desc">{model.summary}</p>
+                  <h3 className="hf-model-id">{model.id}</h3>
+                  <div className="hf-model-tag">{model.tag}</div>
+                  <p className="hf-model-desc">{model.summary}</p>
 
-                <div className="hf-card-footer">
-                  <span>Inspect Model Card</span>
-                  <ArrowUpRight size={15} />
-                </div>
-              </motion.a>
+                  <div className="hf-card-footer">
+                    <span>Inspect Model Card</span>
+                    <ArrowUpRight size={15} />
+                  </div>
+                </SpotlightCard>
+              </motion.div>
             );
           })}
         </div>

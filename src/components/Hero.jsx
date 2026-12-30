@@ -2,29 +2,43 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  BookOpen,
+  Box,
   Check,
   Copy,
   Cpu,
   Download,
   ExternalLink,
+  GitBranch,
   GraduationCap,
   MapPin,
   Sparkles,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import SpotlightCard from './SpotlightCard';
+import AnimatedCounter from './AnimatedCounter';
 
-export default function Hero({ onOpenContact, liveStats }) {
+const STAT_META = {
+  amber: { Icon: BookOpen, glow: 'rgba(245, 158, 11, 0.16)' },
+  emerald: { Icon: Cpu, glow: 'rgba(16, 185, 129, 0.16)' },
+  cyan: { Icon: Box, glow: 'rgba(56, 189, 248, 0.16)' },
+  violet: { Icon: GitBranch, glow: 'rgba(167, 139, 250, 0.16)' },
+};
+
+export default function Hero({ onOpenContact, liveStats, onNotify }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleQuickCopy = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopiedEmail(true);
+      if (onNotify) onNotify(`Copied ${PROFILE.email} to clipboard`);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
       onOpenContact();
     }
   };
+
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -165,46 +179,50 @@ export default function Hero({ onOpenContact, liveStats }) {
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.12 }}
-            className="hero-profile-card"
           >
-            <div className="profile-photo-frame">
-              <img
-                src="/profile.png"
-                alt="Muhammad Subhan Shahid"
-                className="profile-photo"
-              />
-              <div className="profile-photo-gradient" />
-              <div className="profile-floating-tag">
-                <Cpu size={13} />
-                <span>STM32 Cortex-M7 Verified</span>
-              </div>
-            </div>
-
-            <div className="profile-card-meta">
-              <div className="profile-meta-row">
-                <GraduationCap size={15} className="meta-icon-cyan" />
-                <div>
-                  <strong>B.S. Artificial Intelligence (BSAI)</strong>
-                  <span>FAST-NUCES · Expected Jun 2027</span>
+            <SpotlightCard
+              className="hero-profile-card"
+              spotlightColor="rgba(56, 189, 248, 0.15)"
+            >
+              <div className="profile-photo-frame">
+                <img
+                  src="/profile.png"
+                  alt="Muhammad Subhan Shahid"
+                  className="profile-photo"
+                />
+                <div className="profile-photo-gradient" />
+                <div className="profile-floating-tag">
+                  <Cpu size={13} />
+                  <span>STM32 Cortex-M7 Verified</span>
                 </div>
               </div>
 
-              <div className="profile-meta-row">
-                <Sparkles size={15} className="meta-icon-amber" />
-                <div>
-                  <strong>AI/ML Intern · Research Lead · DSA TA</strong>
-                  <span>ML Bench · FAST-NUCES TinyML Lab &amp; DSA TA</span>
+              <div className="profile-card-meta">
+                <div className="profile-meta-row">
+                  <GraduationCap size={15} className="meta-icon-cyan" />
+                  <div>
+                    <strong>B.S. Artificial Intelligence (BSAI)</strong>
+                    <span>FAST-NUCES · Expected Jun 2027</span>
+                  </div>
                 </div>
-              </div>
 
-              <div className="profile-meta-row">
-                <MapPin size={15} className="meta-icon-emerald" />
-                <div>
-                  <strong>{PROFILE.location}</strong>
-                  <span>{PROFILE.locationNote}</span>
+                <div className="profile-meta-row">
+                  <Sparkles size={15} className="meta-icon-amber" />
+                  <div>
+                    <strong>AI/ML Intern · Research Lead · DSA TA</strong>
+                    <span>ML Bench · FAST-NUCES TinyML Lab &amp; DSA TA</span>
+                  </div>
+                </div>
+
+                <div className="profile-meta-row">
+                  <MapPin size={15} className="meta-icon-emerald" />
+                  <div>
+                    <strong>{PROFILE.location}</strong>
+                    <span>{PROFILE.locationNote}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
         </div>
 
@@ -215,13 +233,28 @@ export default function Hero({ onOpenContact, liveStats }) {
           transition={{ duration: 0.55, delay: 0.22 }}
           className="hero-stats-grid"
         >
-          {dynamicStats.map((stat) => (
-            <div key={stat.label} className={`stat-card stat-accent-${stat.accent}`}>
-              <div className="stat-value">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-              <div className="stat-sublabel">{stat.sublabel}</div>
-            </div>
-          ))}
+          {dynamicStats.map((stat) => {
+            const meta = STAT_META[stat.accent] || STAT_META.cyan;
+            const Icon = meta.Icon;
+            return (
+              <SpotlightCard
+                key={stat.label}
+                className={`stat-card stat-accent-${stat.accent}`}
+                spotlightColor={meta.glow}
+              >
+                <div className="stat-top-row">
+                  <div className="stat-value">
+                    <AnimatedCounter value={stat.value} />
+                  </div>
+                  <span className={`stat-icon-badge icon-bg-${stat.accent}`}>
+                    <Icon size={16} />
+                  </span>
+                </div>
+                <div className="stat-label">{stat.label}</div>
+                <div className="stat-sublabel">{stat.sublabel}</div>
+              </SpotlightCard>
+            );
+          })}
         </motion.div>
       </div>
     </section>

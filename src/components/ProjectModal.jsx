@@ -1,12 +1,50 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Layers, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Layers,
+  X,
+} from 'lucide-react';
+import { FEATURED_PROJECTS } from '../data/portfolioData';
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onSelectProject, onClose }) {
+  const currentIdx = project
+    ? FEATURED_PROJECTS.findIndex((p) => p.id === project.id)
+    : -1;
+
+  const goPrev = () => {
+    if (currentIdx < 0 || !onSelectProject) return;
+    const prev = (currentIdx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length;
+    onSelectProject(FEATURED_PROJECTS[prev]);
+  };
+
+  const goNext = () => {
+    if (currentIdx < 0 || !onSelectProject) return;
+    const next = (currentIdx + 1) % FEATURED_PROJECTS.length;
+    onSelectProject(FEATURED_PROJECTS[next]);
+  };
+
   useEffect(() => {
     if (!project) return;
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') {
+        const idx = FEATURED_PROJECTS.findIndex((p) => p.id === project.id);
+        if (idx >= 0 && onSelectProject) {
+          onSelectProject(
+            FEATURED_PROJECTS[(idx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length]
+          );
+        }
+      }
+      if (e.key === 'ArrowRight') {
+        const idx = FEATURED_PROJECTS.findIndex((p) => p.id === project.id);
+        if (idx >= 0 && onSelectProject) {
+          onSelectProject(FEATURED_PROJECTS[(idx + 1) % FEATURED_PROJECTS.length]);
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -14,7 +52,7 @@ export default function ProjectModal({ project, onClose }) {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [project, onClose]);
+  }, [project, onClose, onSelectProject]);
 
   return (
     <AnimatePresence>
@@ -29,10 +67,11 @@ export default function ProjectModal({ project, onClose }) {
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            key={project.id}
+            initial={{ opacity: 0, scale: 0.97, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 18 }}
-            transition={{ duration: 0.22 }}
+            exit={{ opacity: 0, scale: 0.97, y: 14 }}
+            transition={{ duration: 0.2 }}
             className="modal-sheet project-modal-sheet"
           >
             <div className="modal-header">
@@ -42,6 +81,11 @@ export default function ProjectModal({ project, onClose }) {
                   <span className={`project-metric-pill pill-${project.accent}`}>
                     {project.badge}
                   </span>
+                  {currentIdx >= 0 && (
+                    <span className="modal-deck-counter">
+                      {currentIdx + 1} / {FEATURED_PROJECTS.length}
+                    </span>
+                  )}
                 </div>
                 <h3 id="project-modal-title" className="modal-title">
                   {project.title}
@@ -75,7 +119,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="modal-section">
                 <h4>
                   <Layers size={14} />
-                  <span>Problem & Engineering Motivation</span>
+                  <span>Problem &amp; Engineering Motivation</span>
                 </h4>
                 <p>{project.problem}</p>
               </div>
@@ -84,7 +128,7 @@ export default function ProjectModal({ project, onClose }) {
               <div className="modal-section">
                 <h4>
                   <CheckCircle2 size={14} />
-                  <span>System Architecture & Implementation</span>
+                  <span>System Architecture &amp; Implementation</span>
                 </h4>
                 <ul className="modal-arch-list">
                   {project.architecture.map((step) => (
@@ -106,42 +150,67 @@ export default function ProjectModal({ project, onClose }) {
               </div>
             </div>
 
-            <div className="modal-footer">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary-sm"
-              >
-                <span>View GitHub Repo</span>
-                <ArrowUpRight size={15} />
-              </a>
-
-              {project.huggingface && (
+            <div className="modal-footer modal-footer-split">
+              <div className="modal-footer-links">
                 <a
-                  href={project.huggingface}
+                  href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-secondary-sm"
+                  className="btn-primary-sm"
                 >
-                  <span>Hugging Face Weights</span>
+                  <span>View GitHub Repo</span>
                   <ArrowUpRight size={15} />
                 </a>
-              )}
 
-              {project.secondaryLinks &&
-                project.secondaryLinks.map((lnk) => (
+                {project.huggingface && (
                   <a
-                    key={lnk.url}
-                    href={lnk.url}
+                    href={project.huggingface}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-ghost-sm"
+                    className="btn-secondary-sm"
                   >
-                    <span>{lnk.label}</span>
-                    <ArrowUpRight size={14} />
+                    <span>Hugging Face Weights</span>
+                    <ArrowUpRight size={15} />
                   </a>
-                ))}
+                )}
+
+                {project.secondaryLinks &&
+                  project.secondaryLinks.map((lnk) => (
+                    <a
+                      key={lnk.url}
+                      href={lnk.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost-sm"
+                    >
+                      <span>{lnk.label}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ))}
+              </div>
+
+              {onSelectProject && (
+                <div className="modal-deck-nav" aria-label="Navigate projects">
+                  <button
+                    type="button"
+                    className="btn-ghost-sm"
+                    onClick={goPrev}
+                    title="Previous project (←)"
+                  >
+                    <ArrowLeft size={14} />
+                    <span>Prev</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-ghost-sm"
+                    onClick={goNext}
+                    title="Next project (→)"
+                  >
+                    <span>Next</span>
+                    <ArrowRight size={14} />
+                  </button>
+                </div>
+              )}
             </div>
           </motion.div>
         </div>

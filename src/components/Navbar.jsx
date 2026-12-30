@@ -66,16 +66,26 @@ export default function Navbar({ onOpenContact, onOpenCommand }) {
         </a>
 
         <nav className="desktop-nav" aria-label="Primary Navigation">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => jumpTo(item.id)}
-              className={`nav-link-btn ${activeId === item.id ? 'is-active' : ''}`}
-            >
-              {item.label}
-            </button>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => jumpTo(item.id)}
+                className={`nav-link-btn ${isActive ? 'is-active' : ''}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    className="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="nav-link-label">{item.label}</span>
+              </button>
+            );
+          })}
         </nav>
 
         <div className="nav-actions">

@@ -19,19 +19,8 @@ import {
 
 function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
   const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => inputRef.current?.focus(), 40);
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [onClose]);
 
   const items = useMemo(() => {
     const list = [
@@ -90,6 +79,35 @@ function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
     );
   }, [query, onSelectProject, onOpenContact]);
 
+  const safeIndex = items.length > 0 ? Math.min(activeIndex, items.length - 1) : 0;
+
+  useEffect(() => {
+    const timer = setTimeout(() => inputRef.current?.focus(), 40);
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowDown' && items.length > 0) {
+        e.preventDefault();
+        setActiveIndex((prev) => (prev + 1) % items.length);
+      } else if (e.key === 'ArrowUp' && items.length > 0) {
+        e.preventDefault();
+        setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
+      } else if (e.key === 'Enter' && items.length > 0) {
+        e.preventDefault();
+        const chosen = items[safeIndex];
+        if (chosen) {
+          onClose();
+          chosen.run();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose, items, safeIndex]);
+
   return (
     <div className="modal-root" role="dialog" aria-modal="true" aria-label="Quick navigation">
       <motion.div
@@ -113,7 +131,10 @@ function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             placeholder="Jump to research tracks, projects, Hugging Face models, or CV..."
           />
           <button
@@ -127,13 +148,15 @@ function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
         </div>
 
         <div className="cmd-results-list">
-          {items.map((item) => {
+          {items.map((item, idx) => {
             const Icon = item.icon;
+            const highlighted = idx === safeIndex;
             return (
               <button
                 key={item.id}
                 type="button"
-                className="cmd-result-row"
+                className={`cmd-result-row ${highlighted ? 'is-selected' : ''}`}
+                onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => {
                   onClose();
                   item.run();
@@ -155,6 +178,12 @@ function CommandPaletteSheet({ onClose, onSelectProject, onOpenContact }) {
           {items.length === 0 && (
             <div className="archive-empty">No matches for “{query}”.</div>
           )}
+        </div>
+
+        <div className="cmd-footer-hints">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Open</span>
+          <span><kbd>ESC</kbd> Close</span>
         </div>
       </motion.div>
     </div>

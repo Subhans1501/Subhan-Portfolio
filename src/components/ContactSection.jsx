@@ -13,13 +13,14 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
-export default function ContactSection({ onOpenContact }) {
+export default function ContactSection({ onOpenContact, onNotify }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
+      if (onNotify) onNotify(`Copied ${PROFILE.email} to clipboard`);
       setTimeout(() => setCopied(false), 2200);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;

@@ -33,7 +33,7 @@ const PRESETS = [
   },
 ];
 
-function ContactModalSheet({ context, onClose }) {
+function ContactModalSheet({ context, onClose, onNotify }) {
   const [selectedPreset, setSelectedPreset] = useState(
     context?.subject ? context.preset || 'research' : 'hiring'
   );
@@ -67,6 +67,7 @@ function ContactModalSheet({ context, onClose }) {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
+      if (onNotify) onNotify(`Copied ${PROFILE.email} to clipboard`);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = mailtoHref;
@@ -200,7 +201,7 @@ function ContactModalSheet({ context, onClose }) {
   );
 }
 
-export default function ContactModal({ isOpen, context, onClose }) {
+export default function ContactModal({ isOpen, context, onClose, onNotify }) {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -208,6 +209,7 @@ export default function ContactModal({ isOpen, context, onClose }) {
           key={context?.subject || 'default'}
           context={context}
           onClose={onClose}
+          onNotify={onNotify}
         />
       )}
     </AnimatePresence>

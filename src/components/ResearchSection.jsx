@@ -16,16 +16,26 @@ import {
   RESEARCH_TRACKS,
 } from '../data/portfolioData';
 import ClosedLoopNasDiagram from './ClosedLoopNasDiagram';
+import SpotlightCard from './SpotlightCard';
 
 function ResearchTrackCard({ track, onRequestAccess }) {
+  const glow =
+    track.accent === 'amber'
+      ? 'rgba(245, 158, 11, 0.14)'
+      : 'rgba(56, 189, 248, 0.14)';
+
   return (
-    <motion.article
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5 }}
-      className={`research-paper-card paper-accent-${track.accent}`}
     >
+      <SpotlightCard
+        as="article"
+        spotlightColor={glow}
+        className={`research-paper-card paper-accent-${track.accent}`}
+      >
       {/* Top Metadata Header */}
       <div className="paper-header">
         <div className="paper-badges">
@@ -96,7 +106,8 @@ function ResearchTrackCard({ track, onRequestAccess }) {
           </button>
         </div>
       </div>
-    </motion.article>
+      </SpotlightCard>
+    </motion.div>
   );
 }
 
@@ -166,7 +177,11 @@ export default function ResearchSection({ onOpenContact }) {
 
           <div className="lab-branches-grid">
             {RESEARCH_PROGRAM_BRANCHES.map((branch) => (
-              <div key={branch.code} className={`branch-card branch-${branch.accent}`}>
+              <SpotlightCard
+                key={branch.code}
+                className={`branch-card branch-${branch.accent}`}
+                spotlightColor="rgba(56, 189, 248, 0.12)"
+              >
                 <div className="branch-top">
                   <span className="branch-code">{branch.code}</span>
                   <span className="branch-vis">
@@ -180,7 +195,7 @@ export default function ResearchSection({ onOpenContact }) {
                   <span className="branch-status">{branch.status}</span>
                   <span className="branch-hw">{branch.hardware}</span>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
 

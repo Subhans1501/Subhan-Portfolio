@@ -16,6 +16,7 @@ import {
   PROFILE,
   PROJECT_CATEGORIES,
 } from '../data/portfolioData';
+import SpotlightCard from './SpotlightCard';
 
 const ARCHIVE_DOMAINS = [
   'All',
@@ -26,6 +27,13 @@ const ARCHIVE_DOMAINS = [
   'Systems & Web',
   'Classical ML & AI',
 ];
+
+const ACCENT_GLOW = {
+  cyan: 'rgba(56, 189, 248, 0.14)',
+  amber: 'rgba(245, 158, 11, 0.14)',
+  emerald: 'rgba(16, 185, 129, 0.14)',
+  violet: 'rgba(167, 139, 250, 0.15)',
+};
 
 export default function ProjectsSection({ onSelectProject, liveStats }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -43,6 +51,10 @@ export default function ProjectsSection({ onSelectProject, liveStats }) {
     }
     return FEATURED_PROJECTS.filter((p) => p.category === selectedCategory);
   }, [selectedCategory, showAllFeatured]);
+
+  const useBentoLead = selectedCategory === 'All' && filteredProjects.length >= 2;
+  const leadProjects = useBentoLead ? filteredProjects.slice(0, 2) : [];
+  const gridProjects = useBentoLead ? filteredProjects.slice(2) : filteredProjects;
 
   const categoryCounts = useMemo(() => {
     const counts = { All: FEATURED_PROJECTS.length };
@@ -67,6 +79,97 @@ export default function ProjectsSection({ onSelectProject, liveStats }) {
 
   const totalRepos = liveStats?.githubRepoCount || 62;
 
+  const renderCard = (project, idx, isLead = false) => (
+    <motion.div
+      key={project.id}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.4, delay: (idx % 3) * 0.05 }}
+    >
+      <SpotlightCard
+        as="article"
+        spotlightColor={ACCENT_GLOW[project.accent] || ACCENT_GLOW.cyan}
+        className={`project-card card-accent-${project.accent} ${isLead ? 'project-card-lead' : ''}`}
+        onClick={() => onSelectProject(project)}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectProject(project);
+          }
+        }}
+      >
+        <div className="project-card-top">
+          <span className="project-category">{project.category}</span>
+          <span className={`project-metric-pill pill-${project.accent}`}>
+            {project.badge}
+          </span>
+        </div>
+
+        <h3 className={`project-title ${isLead ? 'project-title-lead' : ''}`}>
+          {project.title}
+        </h3>
+        <p className="project-summary">{project.summary}</p>
+
+        {/* Inline Verified Benchmark Strip on Lead Bento Cards */}
+        {isLead && project.metrics && (
+          <div className="lead-metrics-strip">
+            {project.metrics.map((m) => (
+              <div key={m.label} className="lead-metric-cell">
+                <span>{m.label}</span>
+                <strong>{m.value}</strong>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="project-stack-list">
+          {project.stack.slice(0, isLead ? 6 : 5).map((item) => (
+            <span key={item} className="tech-tag">
+              {item}
+            </span>
+          ))}
+        </div>
+
+        <div className="project-card-footer">
+          <span className="deep-dive-link">
+            <Sparkles size={13} />
+            <span>Inspect Architecture</span>
+          </span>
+
+          <div
+            className="project-ext-links"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {project.huggingface && (
+              <a
+                href={project.huggingface}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ext-chip ext-chip-hf"
+                title="Open Hugging Face Release"
+              >
+                HF
+                <ArrowUpRight size={12} />
+              </a>
+            )}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ext-chip"
+              title="Open GitHub Repository"
+            >
+              GitHub
+              <ArrowUpRight size={12} />
+            </a>
+          </div>
+        </div>
+      </SpotlightCard>
+    </motion.div>
+  );
+
   return (
     <section id="projects" className="section-block">
       <div className="container">
@@ -74,18 +177,18 @@ export default function ProjectsSection({ onSelectProject, liveStats }) {
           <div>
             <span className="section-kicker">
               <Code2 size={14} />
-              <span>SELECTED AI, LLM, VISION & SYSTEMS ENGINEERING</span>
+              <span>SELECTED AI, LLM, VISION &amp; SYSTEMS ENGINEERING</span>
             </span>
-            <h2 className="section-heading">Production Systems & First-Principles Builds</h2>
+            <h2 className="section-heading">Production Systems &amp; First-Principles Builds</h2>
             <p className="section-desc">
               From pure-PyTorch RLHF and offline quantized Llama-3 agents to clinical radiograph
               fusion, closed-loop Sim2Real robotics, AWS MLOps pipelines, and bare-metal C/x86
-              systems. Click any project for an architecture & benchmark breakdown.
+              systems. Click any project for an architecture &amp; benchmark breakdown.
             </p>
           </div>
         </div>
 
-        {/* Filter Pills */}
+        {/* Sliding Filter Pills */}
         <div className="filter-bar" role="tablist" aria-label="Filter projects by domain">
           {PROJECT_CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
@@ -98,86 +201,32 @@ export default function ProjectsSection({ onSelectProject, liveStats }) {
                 className={`filter-pill ${active ? 'is-active' : ''}`}
                 onClick={() => setSelectedCategory(cat)}
               >
-                <span>{cat}</span>
-                <span className="filter-count">{categoryCounts[cat]}</span>
+                {active && (
+                  <motion.span
+                    layoutId="projectFilterActive"
+                    className="filter-active-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="filter-pill-content">
+                  <span>{cat}</span>
+                  <span className="filter-count">{categoryCounts[cat]}</span>
+                </span>
               </button>
             );
           })}
         </div>
 
+        {/* Bento Lead Row (Top 2 Crown-Jewel Projects when viewing All) */}
+        {leadProjects.length > 0 && (
+          <div className="projects-bento-lead">
+            {leadProjects.map((project, idx) => renderCard(project, idx, true))}
+          </div>
+        )}
+
         {/* Flagship Case Study Cards Grid */}
         <div className="projects-grid">
-          {filteredProjects.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: (idx % 3) * 0.05 }}
-              className={`project-card card-accent-${project.accent}`}
-              onClick={() => onSelectProject(project)}
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectProject(project);
-                }
-              }}
-            >
-              <div className="project-card-top">
-                <span className="project-category">{project.category}</span>
-                <span className={`project-metric-pill pill-${project.accent}`}>
-                  {project.badge}
-                </span>
-              </div>
-
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-summary">{project.summary}</p>
-
-              <div className="project-stack-list">
-                {project.stack.slice(0, 5).map((item) => (
-                  <span key={item} className="tech-tag">
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className="project-card-footer">
-                <span className="deep-dive-link">
-                  <Sparkles size={13} />
-                  <span>Inspect Architecture</span>
-                </span>
-
-                <div
-                  className="project-ext-links"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {project.huggingface && (
-                    <a
-                      href={project.huggingface}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ext-chip ext-chip-hf"
-                      title="Open Hugging Face Release"
-                    >
-                      HF
-                      <ArrowUpRight size={12} />
-                    </a>
-                  )}
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ext-chip"
-                    title="Open GitHub Repository"
-                  >
-                    GitHub
-                    <ArrowUpRight size={12} />
-                  </a>
-                </div>
-              </div>
-            </motion.article>
-          ))}
+          {gridProjects.map((project, idx) => renderCard(project, idx, false))}
         </div>
 
         {/* Expand Remaining Featured Projects (when viewing All) */}
