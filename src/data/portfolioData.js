@@ -689,15 +689,15 @@ export const HF_MODELS = [
 
 export const EXPERIENCE = [
   {
-    role: 'Teaching Assistant — Data Structures & Algorithms (DSA)',
+    role: 'Undergraduate Teaching Assistant — Data Structures & Algorithms (DSA)',
     org: 'FAST-NUCES',
     location: null,
     period: 'Aug 2026 – Ongoing',
     type: 'Teaching',
     accent: 'violet',
     bullets: [
-      'Selected as Undergraduate Teaching Assistant for the core Data Structures & Algorithms (DSA) course starting Fall 2026 (7th semester).',
-      'Assisting students in labs, office hours, and assignment evaluation across trees, graphs, hashing, recursion, dynamic programming, and algorithmic complexity analysis.',
+      'Assisting course instruction for core undergraduate Data Structures & Algorithms (DSA) starting Fall 2026 (7th semester).',
+      'Handling quiz and assignment evaluation, office-hour mentoring, and student guidance on algorithmic problem-solving and complexity analysis.',
     ],
   },
   {
