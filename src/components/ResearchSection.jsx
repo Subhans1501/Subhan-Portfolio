@@ -40,9 +40,10 @@ function ResearchTrackCard({ track, onRequestAccess }) {
       <div className="paper-header">
         <div className="paper-badges">
           <span className={`venue-badge venue-${track.accent}`}>{track.stage}</span>
+          {track.role && <span className="role-badge">{track.role}</span>}
           <span
             className="private-badge"
-            title="Research is currently ongoing and unpublished; technical details, benchmarks, and private repositories are withheld prior to submission."
+            title="Working manuscript in preparation (unpublished); algorithmic details, exact benchmark tables, and private codebases are withheld prior to submission."
           >
             <Lock size={12} />
             <span>{track.status}</span>
@@ -51,8 +52,18 @@ function ResearchTrackCard({ track, onRequestAccess }) {
         <span className="paper-code-tag">{track.code}</span>
       </div>
 
-      {/* Title & Summary */}
+      {/* Title, Authors & Summary */}
       <h3 className="paper-title">{track.title}</h3>
+      {track.authors && (
+        <div className="paper-authors">
+          {track.authors.map((a, idx) => (
+            <React.Fragment key={a.name}>
+              <span className={a.highlight ? 'author-me' : 'author-co'}>{a.name}</span>
+              {idx < track.authors.length - 1 && <span className="author-sep">, </span>}
+            </React.Fragment>
+          ))}
+        </div>
+      )}
       <p className="paper-summary">{track.summary}</p>
 
       {/* 4 High-Level Scope Callouts (Zero Unpublished Numbers) */}
