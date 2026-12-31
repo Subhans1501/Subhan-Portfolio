@@ -16,7 +16,7 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/subhan-shahid-13370328a/',
     huggingface: 'https://huggingface.co/subhan1501',
     portfolio: 'https://subhan-portfolio-8zms.vercel.app',
-    cv: '/CV.pdf',
+    cv: '/CV.pdf?v=2026-12-31',
   },
   heroStats: [
     {
